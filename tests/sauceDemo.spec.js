@@ -11,15 +11,14 @@ let sauceDemoCheckoutCompletePage;
 test.beforeEach(async ({page, hasTouch}) => {
     const poManager = new POManager(page, hasTouch);
 
-    const sauceDemoLoginPage = poManager.getLoginPage();
     sauceDemoInventoryPage = poManager.getInventoryPage();
     sauceDemoCartPage = poManager.getCartPage();
     sauceDemoCheckoutInfoPage = poManager.getCheckoutInfoPage();
     sauceDemoCheckoutOverviewPage = poManager.getCheckoutOverviewPage();
     sauceDemoCheckoutCompletePage = poManager.getCheckoutCompletePage();
 
-    await sauceDemoLoginPage.goToLoginPage();
-    await sauceDemoLoginPage.validLogin(process.env.TEST_USERNAME, process.env.TEST_PASSWORD);
+    await poManager.getLoginPage().goToLoginPage();
+    await poManager.getLoginPage().validLogin(process.env.TEST_USERNAME, process.env.TEST_PASSWORD);
 });
 
 for(const product of TestData.products){
