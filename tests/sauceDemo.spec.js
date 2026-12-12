@@ -1,10 +1,5 @@
 const {test, expect} = require("@playwright/test");
-const { SauceDemoLoginPage } = require("../pageobjects/SauceDemoLoginPage");
-const { SauceDemoInventoryPage } = require("../pageobjects/SauceDemoInventoryPage");
-const { SauceDemoCartPage } = require("../pageobjects/SauceDemoCartPage");
-const { SauceDemoCheckoutInfoPage } = require("../pageobjects/SauceDemoCheckoutInfoPage");
-const { SauceDemoCheckoutOverviewPage } = require("../pageobjects/SauceDemoCheckoutOverviewPage");
-const { SauceDemoCheckoutCompletePage } = require("../pageobjects/SauceDemoCheckoutCompletePage");
+const { POManager } = require("../pageobjects/POManager");
 const { TestData } = require("../utils/TestData");
 
 let sauceDemoInventoryPage;
@@ -13,14 +8,15 @@ let sauceDemoCheckoutInfoPage;
 let sauceDemoCheckoutOverviewPage;
 let sauceDemoCheckoutCompletePage;
 
-test.beforeEach(async ({page}) => {
-    const sauceDemoLoginPage = new SauceDemoLoginPage(page);
-    sauceDemoInventoryPage = new SauceDemoInventoryPage(page);
-    sauceDemoCartPage = new SauceDemoCartPage(page);
-    sauceDemoCheckoutInfoPage = new SauceDemoCartPage(page);
-    sauceDemoCheckoutInfoPage = new SauceDemoCheckoutInfoPage(page);
-    sauceDemoCheckoutOverviewPage = new SauceDemoCheckoutOverviewPage(page);
-    sauceDemoCheckoutCompletePage = new SauceDemoCheckoutCompletePage(page);
+test.beforeEach(async ({page, hasTouch}) => {
+    const poManager = new POManager(page, hasTouch);
+
+    const sauceDemoLoginPage = poManager.getLoginPage();
+    sauceDemoInventoryPage = poManager.getInventoryPage();
+    sauceDemoCartPage = poManager.getCartPage();
+    sauceDemoCheckoutInfoPage = poManager.getCheckoutInfoPage();
+    sauceDemoCheckoutOverviewPage = poManager.getCheckoutOverviewPage();
+    sauceDemoCheckoutCompletePage = poManager.getCheckoutCompletePage();
 
     await sauceDemoLoginPage.goToLoginPage();
     await sauceDemoLoginPage.validLogin(process.env.TEST_USERNAME, process.env.TEST_PASSWORD);
